@@ -1,48 +1,73 @@
+![image](https://user-images.githubusercontent.com/61872017/204763956-e2b8f4b7-60d2-445f-ac1e-8cbfe8dc28cf.png)
 
-![image](https://user-images.githubusercontent.com/61872017/204762215-9a43b4cb-aea6-4b98-b8f4-e1a9df55c263.png)
 
-
-PlanText code:
 `@startuml
 
-class Client {
+class Customer {
 String name
-String namilyName
 String idCard
 String email
 String mobilePhone
-String country
-String state
-String address
 Bool premium
+String idAddress;
+list<String> idOrder
 }
+
 class Product {
+String id
 String name
 String description
 String id
 Bool fragile
 int price
 int weight
+int height
+int widht
+int high
 }
+
 class Order {
 String id
+List<String> idProduct
 String trackingCode
 Bool fragile
 Date shippingDate
 Date arrivalDate
 int weight
-String state
+int height
+int widht
+int high
 }
-enum TransportTypes{
+
+class Address {
+String id
+String address
+String country
+String province
+String city
+int zipCode
+	}
+
+	
+enum Conveyance {
 PLANE
 TRAIN
 SHIP
 VAN
-TRUCK
 }
 
-class Dimension {
-int height
-int widht
-int high
-}`
+enum Sizes{
+EXTRASMALL
+SMALL
+MEDIUM
+LARGE
+EXTRALARGE
+UNPACKABLE
+}
+
+Order "1" *--> "1..n" Product
+Customer "1" o--> "0..n" Order
+Customer "1" o--> "1" Address
+Order "1" --> "1" Conveyance
+Order "1" --> "1" Sizes
+@enduml`
