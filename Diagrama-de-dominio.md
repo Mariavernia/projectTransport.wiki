@@ -1,25 +1,23 @@
 
-![image](https://user-images.githubusercontent.com/61872017/204837843-34605346-9dc1-429e-ac21-dd487b7f5fec.png)
+![image](https://user-images.githubusercontent.com/61872017/204842173-a17ef71e-e2ba-40b5-a235-8058874b6ee9.png)
 
 
 
 `@startuml
 
 class Customer {
+String id
 String name
+String familyName
 String idCard
 String email
 String mobilePhone
-Bool premium
-String idAddress;
-list<String> idOrder
 }
 
 class Product {
 String id
 String name
 String description
-String id
 Bool fragile
 int price
 int weight
@@ -35,10 +33,8 @@ String trackingCode
 Bool fragile
 Date shippingDate
 Date arrivalDate
-int weight
-int height
-int widht
-int high
+String origin
+String destination
 }
 
 class Address {
@@ -67,9 +63,9 @@ EXTRALARGE
 UNPACKABLE
 }
 
-Order "1" *--> "1..n" Product
-Customer "1" o--> "0..n" Order
-Customer "1" o--> "1" Address
+Order "1" --> "1..n" Product
+Customer "1" --> "0..n" Order
+Customer "1" --> "1" Address
 Order "1" --> "1" Conveyance
 Order "1" --> "1" Sizes
 @enduml`
